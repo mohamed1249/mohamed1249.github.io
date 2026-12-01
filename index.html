@@ -1,54 +1,50 @@
 ---
 layout: home-cinematic
 title: "Muhammad Abdulsalam — Data Scientist & AI Engineer"
-excerpt: "Data Scientist and AI Engineer focused on analysis, machine learning, statistical thinking, dashboards, and practical data products."
+excerpt: "Data Scientist and AI Engineer building applied AI systems, machine-learning models, statistical studies, analysis workflows, and data tools."
 permalink: /
 author_profile: false
 ---
 
 {% assign sorted_projects = site.projects | sort: "date" | reverse %}
 {% assign latest_projects = sorted_projects | slice: 0, 3 %}
-{% assign ml_count = sorted_projects | where: "field", "ML" | size %}
-{% assign eda_count = sorted_projects | where: "field", "EDA" | size %}
 {% assign ai_count = sorted_projects | where: "field", "AI" | size %}
+{% assign ml_count = sorted_projects | where: "field", "ML" | size %}
 {% assign stats_count = sorted_projects | where: "field", "Stats" | size %}
+{% assign eda_count = sorted_projects | where: "field", "EDA" | size %}
 {% assign tool_count = sorted_projects | where: "field", "Tool" | size %}
 
 <section class="ma-home-section ma-rv" aria-labelledby="what-i-make-heading">
-  <div class="ma-kicker">What I make</div>
-  <h2 id="what-i-make-heading" class="ma-section-heading">From messy data to something usable</h2>
+  <div class="ma-kicker">What I build</div>
+  <h2 id="what-i-make-heading" class="ma-section-heading">AI systems, machine learning, statistics, and the data work underneath</h2>
 
-  <div class="ma-pillars-grid">
-    <div class="ma-pillar">
-      <h3>Analysis &amp; dashboards</h3>
-      <p>Exploratory notebooks, data cleaning workflows, visual explanation, Tableau dashboards, and stakeholder-readable insights.</p>
+  <div class="ma-pillars-grid ma-pillars-grid--five">
+    <div class="ma-pillar ma-pillar--lead">
+      <h3>Applied AI Systems</h3>
+      <p>End-to-end RAG architectures, multi-turn voice and conversational systems, document retrieval, and LLM workflows engineered around deterministic application logic.</p>
+    </div>
+    <div class="ma-pillar ma-pillar--lead">
+      <h3>Machine Learning</h3>
+      <p>Supervised prediction, clustering, dimensionality and feature reduction, NLP, recommenders, computer vision, and deep-learning experiments.</p>
     </div>
     <div class="ma-pillar">
-      <h3>Models &amp; evaluation</h3>
-      <p>Supervised learning, clustering, feature selection, NLP, recommenders, computer vision, and honest validation.</p>
+      <h3>Statistics &amp; Experimentation</h3>
+      <p>Frequentist and Bayesian A/B testing, partial correlation, observational vs. experimental reasoning, and rigorous model evaluation.</p>
     </div>
     <div class="ma-pillar">
-      <h3>Forecasting &amp; experiments</h3>
-      <p>Time-series models, frequentist and Bayesian A/B testing, partial correlation, and statistical studies.</p>
+      <h3>Analysis &amp; Visualization</h3>
+      <p>Exploratory data analysis, data wrangling, Tableau dashboards, and clear visual explanations that connect evidence to decisions.</p>
     </div>
     <div class="ma-pillar">
-      <h3>Applied AI &amp; RAG</h3>
-      <p>Document retrieval, grounded assistants, voice ordering workflows, and practical LLM orchestration.</p>
-    </div>
-    <div class="ma-pillar">
-      <h3>APIs &amp; apps</h3>
-      <p>FastAPI and Flask backends, Streamlit and Gradio interfaces, and Dockerized model services.</p>
-    </div>
-    <div class="ma-pillar">
-      <h3>Scraping &amp; tooling</h3>
-      <p>Bounded web and PDF collection pipelines, structured persistence, and reusable Python packages.</p>
+      <h3>Tools, APIs &amp; Packages</h3>
+      <p>Reusable Python libraries (<code>M-Ana</code>), bounded web and PDF collection pipelines (<code>Scroopy Luu</code>), FastAPI/Flask services, and Streamlit apps.</p>
     </div>
   </div>
 </section>
 
 <section id="work" class="ma-home-section ma-rv" aria-labelledby="latest-work-heading">
   <div class="ma-kicker">Latest work</div>
-  <h2 id="latest-work-heading" class="ma-section-heading">Recent builds, with honest status labels</h2>
+  <h2 id="latest-work-heading" class="ma-section-heading">Recent builds</h2>
 
   <div class="ma-work-grid">
     {% for project in latest_projects %}
@@ -108,10 +104,10 @@ author_profile: false
       Browse all {{ sorted_projects.size }} projects &rarr;
     </a>
     <div class="ma-work-footer__counts" aria-label="Archive breakdown">
-      <a href="{{ '/ai-data/#ml' | relative_url }}"><strong>{{ ml_count }}</strong> ML</a>
-      <a href="{{ '/ai-data/#eda' | relative_url }}"><strong>{{ eda_count }}</strong> EDA</a>
       <a href="{{ '/ai-data/#ai' | relative_url }}"><strong>{{ ai_count }}</strong> AI</a>
+      <a href="{{ '/ai-data/#ml' | relative_url }}"><strong>{{ ml_count }}</strong> ML</a>
       <a href="{{ '/ai-data/#stats' | relative_url }}"><strong>{{ stats_count }}</strong> Stats</a>
+      <a href="{{ '/ai-data/#eda' | relative_url }}"><strong>{{ eda_count }}</strong> EDA</a>
       <a href="{{ '/ai-data/#tool' | relative_url }}"><strong>{{ tool_count }}</strong> Tools</a>
     </div>
   </div>
@@ -127,7 +123,7 @@ author_profile: false
       <div class="ma-timeline__role">
         <h3>AI Engineer, Say Hai</h3>
         <p>
-          Built AI workflows and customer-facing prototypes using Python, OpenAI and Claude APIs, Flask, GCP, LangChain, LangFlow, Gradio, Streamlit, and n8n, turning customer data and automation needs into practical tools.
+          Built AI workflows and customer-facing systems using Python, OpenAI and Claude APIs, Flask, GCP, LangChain, LangFlow, Gradio, Streamlit, and n8n, turning customer data and operational needs into working AI tools.
         </p>
       </div>
     </div>
@@ -147,7 +143,7 @@ author_profile: false
       <div class="ma-timeline__role">
         <h3>Freelance Data Scientist &amp; AI Engineer</h3>
         <p>
-          Delivered client projects across the US, Australia, Malaysia, UAE, Netherlands, China, Canada, and Europe: churn prediction, event and incident modeling, forecasting, clustering, property analysis, scraping, dashboards, and reusable Python workflows.
+          Delivered client projects across the US, Australia, Malaysia, UAE, Netherlands, China, Canada, and Europe: applied AI tools, churn prediction, event and incident modeling, forecasting, clustering, scraping pipelines, and dashboards.
         </p>
       </div>
     </div>
@@ -166,16 +162,16 @@ author_profile: false
 
   <div class="ma-team-grid">
     <div class="ma-card">
-      <h3>Starts from the unclear</h3>
-      <p>Messy data or an ambiguous question becomes a tested model, report, dashboard, API, or decision workflow.</p>
+      <h3>Builds complete systems</h3>
+      <p>Moves from raw data or an ambiguous problem to a working AI workflow, validated model, API, dashboard, or reusable Python tool.</p>
     </div>
     <div class="ma-card">
       <h3>Connects work to decisions</h3>
-      <p>Analysis and modeling framed around the concrete choice they support, reporting limitations as plainly as results.</p>
+      <p>Frames modeling and statistical studies around the concrete decision they support, stating scope and limits clearly.</p>
     </div>
     <div class="ma-card">
       <h3>Explains clearly</h3>
-      <p>Classroom teaching and client delivery shaped a habit of translating statistical and ML trade-offs into plain language.</p>
+      <p>Classroom teaching and client delivery shaped a habit of translating AI, ML, and statistical trade-offs into plain language.</p>
     </div>
     <div class="ma-card">
       <h3>Works across borders</h3>

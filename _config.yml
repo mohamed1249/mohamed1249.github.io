@@ -25,15 +25,15 @@ locale                   : "en-US"
 direction                : # "ltr" (default), "rtl" # set the direction of the page
 title                    : "Muhammad Abdulsalam"
 title_separator          : "—"
-subtitle                 : "Data Scientist & AI Engineer — analysis, machine learning, statistical thinking, and practical data products."
+subtitle                 : "Data Scientist & AI Engineer — applied AI systems, machine learning, statistics, analysis, and tools."
 name                     : "Muhammad Abdulsalam"
-description              : "Portfolio of Muhammad Abdulsalam: Data Scientist and AI Engineer building analysis workflows, machine-learning models, statistical studies, dashboards, and applied AI systems."
+description              : "Portfolio of Muhammad Abdulsalam: Data Scientist and AI Engineer building applied AI systems, machine-learning models, statistical studies, analysis workflows, and data tools."
 url                      : "https://mohamed1249.github.io" # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : # the subpath of your site, e.g. "/blog"
 repository               : "mohamed1249/mohamed1249.github.io"
 teaser                   : # path of fallback teaser image, e.g. "/assets/images/500x300.png"
 logo                     : "/assets/images/white-raven-logo.png" # path of logo image to display in the masthead
-masthead_title           : "M. Abdulsalam"
+masthead_title           : "Muhammad Abdulsalam"
 breadcrumbs              : # true, false (default)
 words_per_minute         : 200
 enable_copy_code_button  : # true, false (default)

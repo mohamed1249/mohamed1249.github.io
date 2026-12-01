@@ -66,21 +66,25 @@ Client-facing data science, part-time AI engineering, and university classroom t
 
 ## Technical Toolkit
 
-<div class="ma-pillars-grid" style="margin-top: 1.5rem;">
-  <div class="ma-pillar">
-    <h3>Data &amp; Statistics</h3>
-    <p>Python, SQL (PostgreSQL, SQLite), Pandas, NumPy, SciPy, A/B testing (frequentist &amp; Bayesian), partial correlation, PCA, PLS, feature selection.</p>
+<div class="ma-pillars-grid ma-pillars-grid--five" style="margin-top: 1.5rem;">
+  <div class="ma-pillar ma-pillar--lead">
+    <h3>Applied AI Systems</h3>
+    <p>RAG architectures, OpenAI, Claude &amp; Gemini APIs, Pinecone, LangChain, LangFlow, n8n workflow orchestration, multi-turn voice &amp; SIP systems.</p>
   </div>
-  <div class="ma-pillar">
+  <div class="ma-pillar ma-pillar--lead">
     <h3>Machine Learning &amp; DL</h3>
-    <p>Scikit-learn, XGBoost, time-series forecasting, clustering, NLP, recommender systems, PyTorch, CNNs, RNNs/LSTMs, YOLOv5, BERT.</p>
+    <p>Scikit-learn, XGBoost, time-series forecasting, clustering, dimensionality &amp; feature reduction, NLP, recommenders, PyTorch, CNNs, RNNs/LSTMs, YOLOv5, BERT.</p>
   </div>
   <div class="ma-pillar">
-    <h3>Applied AI &amp; Automation</h3>
-    <p>RAG pipelines, OpenAI, Claude &amp; Gemini APIs, Pinecone, LangChain, LangFlow, n8n workflow orchestration, voice &amp; SIP prototypes.</p>
+    <h3>Statistics &amp; Experimentation</h3>
+    <p>Frequentist &amp; Bayesian A/B testing, SciPy, partial correlation, PCA, PLS, observational vs. experimental reasoning, model diagnostics.</p>
   </div>
   <div class="ma-pillar">
-    <h3>Visualization, Apps &amp; Ops</h3>
-    <p>Tableau, Matplotlib, Seaborn, Plotly, FastAPI, Flask, Streamlit, Gradio, MongoDB, Docker, GCP, bounded web/PDF scraping, automated tests.</p>
+    <h3>Analysis &amp; Visualization</h3>
+    <p>Python, SQL (PostgreSQL, SQLite), Pandas, NumPy, Tableau, Matplotlib, Seaborn, Plotly, stakeholder-facing reporting.</p>
+  </div>
+  <div class="ma-pillar">
+    <h3>Tools, APIs &amp; Packages</h3>
+    <p>Reusable Python libraries (<code>M-Ana</code>), bounded web/PDF crawlers (<code>Scroopy Luu</code>), FastAPI, Flask, Streamlit, Gradio, MongoDB, Docker, GCP.</p>
   </div>
 </div>

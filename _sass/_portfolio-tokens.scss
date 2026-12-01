@@ -54,6 +54,7 @@
   --cloud-op: 0.72;
   --sea-1: #4E8A90;
   --sea-2: #5C9AA0;
+  --sky-nickname: #2E6F46;
 }
 
 html {
@@ -81,28 +82,17 @@ h1, h2, h3, h4,
   letter-spacing: -0.012em;
 }
 
-// Shared editorial kicker with subtle sparse oxblood rule
+// Shared editorial kicker
 .ma-kicker,
 .kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin: 0 0 0.75rem;
+  display: inline-block;
+  margin: 0 0 0.65rem;
   font-family: var(--font-sans);
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ma-jasmine);
-
-  &::before {
-    content: "";
-    display: inline-block;
-    width: 14px;
-    height: 1.5px;
-    background-color: var(--ma-oxblood);
-    flex-shrink: 0;
-  }
 }
 
 // Shared cards

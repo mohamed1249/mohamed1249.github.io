@@ -2,20 +2,6 @@
 {% assign company = site.current_company | default: "my team" %}
 {% if company == "" %}{% assign company = "my team" %}{% endif %}
 
-<div class="ma-scene-bar">
-  <button
-    type="button"
-    id="ma-scene-toggle"
-    class="ma-scene-bar__btn"
-    title="Click to preview sky moods (Clear, Golden Hour, Night, Overcast, Rain)"
-    aria-label="Current sky scene. Activate to preview weather moods."
-  >
-    <span class="ma-scene-bar__dot" aria-hidden="true"></span>
-    <span id="ma-scene-label">SCENE 01 · CLEAR SKY</span>
-  </button>
-  <span class="ma-scene-bar__right">DATA SCIENCE · MACHINE LEARNING · APPLIED AI</span>
-</div>
-
 <header id="ma-hero-sky" class="ma-sky" data-scene="sunny">
   <div class="ma-sky__stars" aria-hidden="true"></div>
   <div class="ma-sky__orb" aria-hidden="true"></div>
@@ -26,13 +12,6 @@
   <div class="ma-sky__sea" aria-hidden="true"></div>
 
   <div class="ma-hero-header">
-    <a class="ma-brand" href="{{ '/' | relative_url }}">
-      {% if site.logo %}
-        <img src="{{ site.logo | relative_url }}" alt="">
-      {% endif %}
-      <span>M. Abdulsalam</span>
-    </a>
-
     <nav class="ma-hero-nav" aria-label="Primary navigation">
       <a href="#work">Work</a>
       <a href="#career">Career</a>
@@ -61,14 +40,10 @@
         </div>
       {% endif %}
 
-      <h1 class="ma-hero__title">Muhammad<br>Abdulsalam</h1>
+      <h1 class="ma-hero__title">Muhammad<br>Abdul<span class="ma-hero__nickname">salam</span></h1>
 
       <p class="ma-hero__lead">
-        A data scientist focused on analysis, machine learning, statistical thinking, dashboards, and practical data products.
-      </p>
-
-      <p class="ma-hero__sub">
-        Turning messy data, experiments, and applied AI into clear evidence and usable decisions.
+        A data scientist and AI engineer building applied AI systems, experimenting with machine learning and statistics, and turning data into clear analysis, visualizations, and tools.
       </p>
 
       <div class="ma-hero__actions">
@@ -93,8 +68,8 @@
 </header>
 
 <div class="ma-cred-strip" aria-label="Professional summary">
-  <span>Freelance DS &amp; AI · 2022–Apr 2025</span>
   <span>AI Engineer, Say Hai · Apr 2023–Apr 2025</span>
   <span>AI &amp; Data Structures TA · 2024–2025</span>
+  <span>Freelance DS &amp; AI · 2022–Apr 2025</span>
   <span>MSc Data Science, Cairo University (in progress)</span>
 </div>
