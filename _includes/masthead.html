@@ -10,19 +10,23 @@
         {% endunless %}
         <a class="site-title" href="{{ '/' | relative_url }}">
           {{ site.masthead_title | default: site.title | escape_once | strip }}
-          {% if site.subtitle %}<span class="site-subtitle">{{ site.subtitle | escape_once | strip }}</span>{% endif %}
         </a>
         <ul class="visible-links">
           {%- for link in site.data.navigation.main -%}
             <li class="masthead__menu-item">
               <a
                 href="{{ link.url | relative_url }}"
+                {% if page.url == link.url %}aria-current="page"{% endif %}
                 {% if link.description %} title="{{ link.description }}"{% endif %}
                 {% if link.target %} target="{{ link.target }}"{% endif %}
               >{{ link.title }}</a>
             </li>
           {%- endfor -%}
         </ul>
+        <a
+          class="masthead__resume-btn"
+          href="{{ '/assets/files/muhammad-abdulsalam-data-scientist-resume.pdf' | relative_url }}"
+        >Résumé</a>
         {% if site.search == true %}
         <button class="search__toggle" type="button">
           <span class="visually-hidden">{{ site.data.ui-text[locale].search_label | default: "Toggle search" }}</span>

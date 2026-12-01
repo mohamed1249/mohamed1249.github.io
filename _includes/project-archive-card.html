@@ -1,0 +1,28 @@
+{% assign p = include.project %}
+{% assign status_raw = p.status | default: "Documented" %}
+{% assign status_lc = status_raw | downcase %}
+{% assign status_mod = "ma-status--production" %}
+{% if status_lc contains "completed" %}
+  {% assign status_mod = "ma-status--completed" %}
+{% elsif status_lc contains "prototype" or status_lc contains "early" or status_lc contains "beta" %}
+  {% assign status_mod = "ma-status--prototype" %}
+{% endif %}
+
+<article class="project-card">
+  <div>
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;">
+      <span class="ma-status {{ status_mod }}">{{ status_raw }}</span>
+      <span class="project-card__meta">
+        {% if p.date %}{{ p.date | date: "%b %Y" }}{% endif %}
+        {% if p.field %}<span>{{ p.field }}</span>{% endif %}
+      </span>
+    </div>
+    <h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
+    {% if p.excerpt %}
+      <p>{{ p.excerpt | markdownify | strip_html }}</p>
+    {% endif %}
+  </div>
+  {% if p.tools %}
+    <p class="project-card__tools">{{ p.tools | slice: 0, 6 | join: " · " }}</p>
+  {% endif %}
+</article>

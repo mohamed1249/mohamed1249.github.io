@@ -1,143 +1,185 @@
 ---
-layout: splash
-title: "Muhammad Abdulsalam"
-excerpt: "Data Scientist building analytics, machine-learning models, dashboards, experiments, and applied AI systems."
+layout: home-cinematic
+title: "Muhammad Abdulsalam — Data Scientist & AI Engineer"
+excerpt: "Data Scientist and AI Engineer focused on analysis, machine learning, statistical thinking, dashboards, and practical data products."
 permalink: /
 author_profile: false
 ---
 
-<section class="identity-hero">
-  <div class="identity-hero__signal" aria-hidden="true">
-    <span></span>
-    <span></span>
-    <span></span>
-  </div>
-  <div class="identity-hero__content">
-    <p class="kicker">Data Scientist . Machine Learning Engineer . Analytics Builder</p>
-    <h1>Muhammad Abdul<span class="identity-hero__nickname">salam</span></h1>
-    <p class="identity-hero__text">
-      I work with messy data, machine-learning models, dashboards, experiments, and business questions.
-      Applied AI and RAG are part of the toolkit, but the center is data science: turning evidence into decisions.
-    </p>
-    <div class="identity-hero__actions">
-      <a class="btn btn--primary" href="/ai-data/">View Projects</a>
-      <a class="btn btn--inverse" href="/about/">About Muhammad</a>
+{% assign sorted_projects = site.projects | sort: "date" | reverse %}
+{% assign latest_projects = sorted_projects | slice: 0, 3 %}
+{% assign ml_count = sorted_projects | where: "field", "ML" | size %}
+{% assign eda_count = sorted_projects | where: "field", "EDA" | size %}
+{% assign ai_count = sorted_projects | where: "field", "AI" | size %}
+{% assign stats_count = sorted_projects | where: "field", "Stats" | size %}
+{% assign tool_count = sorted_projects | where: "field", "Tool" | size %}
+
+<section class="ma-home-section ma-rv" aria-labelledby="what-i-make-heading">
+  <div class="ma-kicker">What I make</div>
+  <h2 id="what-i-make-heading" class="ma-section-heading">From messy data to something usable</h2>
+
+  <div class="ma-pillars-grid">
+    <div class="ma-pillar">
+      <h3>Analysis &amp; dashboards</h3>
+      <p>Exploratory notebooks, data cleaning workflows, visual explanation, Tableau dashboards, and stakeholder-readable insights.</p>
+    </div>
+    <div class="ma-pillar">
+      <h3>Models &amp; evaluation</h3>
+      <p>Supervised learning, clustering, feature selection, NLP, recommenders, computer vision, and honest validation.</p>
+    </div>
+    <div class="ma-pillar">
+      <h3>Forecasting &amp; experiments</h3>
+      <p>Time-series models, frequentist and Bayesian A/B testing, partial correlation, and statistical studies.</p>
+    </div>
+    <div class="ma-pillar">
+      <h3>Applied AI &amp; RAG</h3>
+      <p>Document retrieval, grounded assistants, voice ordering workflows, and practical LLM orchestration.</p>
+    </div>
+    <div class="ma-pillar">
+      <h3>APIs &amp; apps</h3>
+      <p>FastAPI and Flask backends, Streamlit and Gradio interfaces, and Dockerized model services.</p>
+    </div>
+    <div class="ma-pillar">
+      <h3>Scraping &amp; tooling</h3>
+      <p>Bounded web and PDF collection pipelines, structured persistence, and reusable Python packages.</p>
     </div>
   </div>
-  <figure class="identity-hero__media">
-    <img src="/assets/images/muhammad-portrait-october-2026.jpg" alt="Muhammad Abdulsalam smiling in a black polo shirt">
-    <figcaption>data, models, and the notes behind the work</figcaption>
-  </figure>
 </section>
 
-<section class="proof-strip" aria-label="Portfolio summary">
-  <div>
-    <strong>{{ site.projects.size }}</strong>
-    <span>documented projects</span>
+<section id="work" class="ma-home-section ma-rv" aria-labelledby="latest-work-heading">
+  <div class="ma-kicker">Latest work</div>
+  <h2 id="latest-work-heading" class="ma-section-heading">Recent builds, with honest status labels</h2>
+
+  <div class="ma-work-grid">
+    {% for project in latest_projects %}
+      {% assign status_raw = project.status | default: "Documented" %}
+      {% assign status_lc = status_raw | downcase %}
+      {% assign status_mod = "ma-status--production" %}
+      {% if status_lc contains "completed" %}
+        {% assign status_mod = "ma-status--completed" %}
+      {% elsif status_lc contains "prototype" or status_lc contains "early" or status_lc contains "beta" %}
+        {% assign status_mod = "ma-status--prototype" %}
+      {% endif %}
+
+      <article class="ma-card ma-work-card">
+        <div class="ma-work-card__top">
+          <div class="ma-work-card__meta">
+            <span class="ma-status {{ status_mod }}">{{ status_raw }}</span>
+            {% if project.date %}
+              <time class="ma-work-card__date" datetime="{{ project.date | date_to_xmlschema }}">
+                {{ project.date | date: "%b %Y" }}{% if project.field %} · {{ project.field }}{% endif %}
+              </time>
+            {% endif %}
+          </div>
+
+          <h3 class="ma-work-card__title">
+            <a href="{{ project.url | relative_url }}">{{ project.title }}</a>
+          </h3>
+
+          {% if project.excerpt %}
+            <p class="ma-work-card__excerpt">{{ project.excerpt | markdownify | strip_html }}</p>
+          {% endif %}
+        </div>
+
+        <div class="ma-work-card__bottom">
+          {% if project.tools %}
+            <div class="ma-work-card__chips" aria-label="Tools used">
+              {% for tool in project.tools limit: 4 %}
+                <span class="ma-chip">{{ tool }}</span>
+              {% endfor %}
+            </div>
+          {% endif %}
+
+          <div class="ma-work-card__links">
+            <a href="{{ project.url | relative_url }}">Read write-up &rarr;</a>
+            {% if project.github %}
+              <a href="{{ project.github }}" rel="noopener noreferrer">GitHub &nearr;</a>
+            {% elsif project.kaggle %}
+              <a href="{{ project.kaggle }}" rel="noopener noreferrer">Notebook &nearr;</a>
+            {% endif %}
+          </div>
+        </div>
+      </article>
+    {% endfor %}
   </div>
-  <div>
-    <strong>{{ site.projects | where: "field", "ML" | size }}</strong>
-    <span>machine-learning builds</span>
-  </div>
-  <div>
-    <strong>{{ site.projects | where: "field", "EDA" | size }}</strong>
-    <span>EDA and dashboard projects</span>
-  </div>
-  <div>
-    <strong>{{ site.projects | where: "field", "AI" | size }}</strong>
-    <span>AI and LLM systems</span>
+
+  <div class="ma-work-footer">
+    <a class="ma-work-footer__cta" href="{{ '/ai-data/' | relative_url }}">
+      Browse all {{ sorted_projects.size }} projects &rarr;
+    </a>
+    <div class="ma-work-footer__counts" aria-label="Archive breakdown">
+      <a href="{{ '/ai-data/#ml' | relative_url }}"><strong>{{ ml_count }}</strong> ML</a>
+      <a href="{{ '/ai-data/#eda' | relative_url }}"><strong>{{ eda_count }}</strong> EDA</a>
+      <a href="{{ '/ai-data/#ai' | relative_url }}"><strong>{{ ai_count }}</strong> AI</a>
+      <a href="{{ '/ai-data/#stats' | relative_url }}"><strong>{{ stats_count }}</strong> Stats</a>
+      <a href="{{ '/ai-data/#tool' | relative_url }}"><strong>{{ tool_count }}</strong> Tools</a>
+    </div>
   </div>
 </section>
 
-<section class="constellation-grid focus-grid" aria-label="Technical focus areas">
-  <a class="constellation-card" href="/ai-data/">
-    <span>01</span>
-    <h2>Data Analysis + Storytelling</h2>
-    <p>Exploratory notebooks, cleaning workflows, feature investigation, visual explanation, dashboards, and stakeholder-readable insights.</p>
-  </a>
-  <a class="constellation-card" href="/ai-data/">
-    <span>02</span>
-    <h2>Machine Learning</h2>
-    <p>Classification, regression, clustering, forecasting, NLP, recommender systems, computer vision, and deep-learning experiments.</p>
-  </a>
-  <a class="constellation-card" href="/ai-data/">
-    <span>03</span>
-    <h2>Statistics + Experimentation</h2>
-    <p>A/B testing, Bayesian comparison, causal-thinking examples, partial correlation, metric design, and honest model evaluation.</p>
-  </a>
-  <a class="constellation-card" href="/ai-data/">
-    <span>04</span>
-    <h2>Applied AI + Data Tools</h2>
-    <p>RAG assistants, document QA, Flask APIs, Streamlit apps, Dockerized models, scrapers, and practical tools around data workflows.</p>
-  </a>
-</section>
+<section id="career" class="ma-home-section ma-rv" aria-labelledby="career-heading">
+  <div class="ma-kicker">Career</div>
+  <h2 id="career-heading" class="ma-section-heading">Where I have worked</h2>
 
-<section class="experience-band" aria-label="Professional experience">
-  <div>
-    <p class="kicker">professional signal</p>
-    <h2>Experience</h2>
-    <p>
-      Client-facing data science, part-time AI engineering, and classroom teaching around AI and data structures.
-    </p>
-  </div>
-  <div class="experience-list">
-    <article>
-      <span>2022 - Present</span>
-      <h3>Freelance Data Scientist & AI Engineer</h3>
-      <p>Delivered client work across churn prediction, forecasting, clustering, incident modeling, dashboards, reports, APIs, and reusable Python workflows.</p>
-    </article>
-    <article>
-      <span>Apr 2023 - Apr 2025</span>
-      <h3>AI Engineer, Say Hai</h3>
-      <p>Built customer AI workflows and lightweight web tools with Python, OpenAI/Claude APIs, Flask, GCP, LangChain, LangFlow, n8n, Gradio, and Streamlit.</p>
-    </article>
-    <article>
-      <span>Sep 2024 - Feb 2025</span>
-      <h3>AI Teaching Assistant</h3>
-      <p>Taught Artificial Intelligence and Data Structures, supported hands-on coding exercises, mentoring, grading, and technical explanation.</p>
-    </article>
-  </div>
-</section>
+  <div class="ma-timeline">
+    <div class="ma-timeline__row">
+      <div class="ma-timeline__period">Apr 2023 – Apr 2025</div>
+      <div class="ma-timeline__role">
+        <h3>AI Engineer, Say Hai</h3>
+        <p>
+          Built AI workflows and customer-facing prototypes using Python, OpenAI and Claude APIs, Flask, GCP, LangChain, LangFlow, Gradio, Streamlit, and n8n, turning customer data and automation needs into practical tools.
+        </p>
+      </div>
+    </div>
 
-<section class="notebook-band">
-  <div>
-    <p class="kicker">current data orbit</p>
-    <h2>What I am sharpening now</h2>
+    <div class="ma-timeline__row">
+      <div class="ma-timeline__period">Sep 2024 – Feb 2025</div>
+      <div class="ma-timeline__role">
+        <h3>AI Teaching Assistant, Misr Higher Institute</h3>
+        <p>
+          Taught Artificial Intelligence and Data Structures to undergraduate students, led hands-on coding labs, supported grading, and explained technical concepts so theory translated cleanly into code.
+        </p>
+      </div>
+    </div>
+
+    <div class="ma-timeline__row">
+      <div class="ma-timeline__period">2022 – Apr 2025</div>
+      <div class="ma-timeline__role">
+        <h3>Freelance Data Scientist &amp; AI Engineer</h3>
+        <p>
+          Delivered client projects across the US, Australia, Malaysia, UAE, Netherlands, China, Canada, and Europe: churn prediction, event and incident modeling, forecasting, clustering, property analysis, scraping, dashboards, and reusable Python workflows.
+        </p>
+      </div>
+    </div>
   </div>
-  <p>
-    Strengthening data-science judgment: better analysis habits, clearer evaluation, stronger storytelling, and
-    models that connect to business decisions instead of stopping at notebook scores.
+
+  <p style="margin: 1.35rem 0 0; font-size: 0.92rem; font-weight: 600;">
+    <a href="{{ '/career/' | relative_url }}" style="color: var(--ma-jasmine); text-decoration: none;">
+      Full experience, academic track &amp; toolkit &rarr;
+    </a>
   </p>
-  <a class="text-link" href="/now/">Current focus</a>
 </section>
 
-<section class="archive-list">
-  <h2>Creative Archive</h2>
-  <p class="archive-list__intro">
-    Data science is the front door. The writing, art, music, and books are the deeper context: the taste,
-    curiosity, and emotional attention behind the systems.
-  </p>
-  <div class="archive-list__items">
-    <a href="/writing/">Poetry + Writings</a>
-    <a href="/art/">Drawings + Visual Art</a>
-    <a href="/music/">Playlists + Music</a>
-    <a href="/books/">Books and Inspirations</a>
-    <a href="/ideas/">Experiments + Ideas</a>
-  </div>
-</section>
+<section class="ma-home-section ma-home-section--last ma-rv" aria-labelledby="team-value-heading">
+  <div class="ma-kicker">What I bring to a team</div>
+  <h2 id="team-value-heading" class="ma-section-heading">Technical enough to build, practical enough to explain</h2>
 
-<section class="contact-resume-band" aria-label="Contact and resume">
-  <div>
-    <p class="kicker">contact + resume</p>
-    <h2>For work conversations</h2>
-    <p>
-      If the projects feel aligned with what you are building, the resume is here as a compact professional summary.
-    </p>
-  </div>
-  <div class="contact-resume-band__actions">
-    <a class="btn btn--primary" href="mailto:mohameedmtmn@gmail.com">Email Muhammad</a>
-    <a class="btn btn--inverse" href="/assets/files/muhammad-abdulsalam-data-scientist-resume.pdf">Download Resume</a>
-    <a class="text-link" href="https://www.linkedin.com/in/muhammad-abdulsalam-b127641b9/">LinkedIn</a>
-    <a class="text-link" href="https://www.upwork.com/freelancers/~013038ca3df5c0c143">Upwork</a>
+  <div class="ma-team-grid">
+    <div class="ma-card">
+      <h3>Starts from the unclear</h3>
+      <p>Messy data or an ambiguous question becomes a tested model, report, dashboard, API, or decision workflow.</p>
+    </div>
+    <div class="ma-card">
+      <h3>Connects work to decisions</h3>
+      <p>Analysis and modeling framed around the concrete choice they support, reporting limitations as plainly as results.</p>
+    </div>
+    <div class="ma-card">
+      <h3>Explains clearly</h3>
+      <p>Classroom teaching and client delivery shaped a habit of translating statistical and ML trade-offs into plain language.</p>
+    </div>
+    <div class="ma-card">
+      <h3>Works across borders</h3>
+      <p>Experienced in remote collaboration with technical and non-technical stakeholders across several continents, in English and Arabic.</p>
+    </div>
   </div>
 </section>

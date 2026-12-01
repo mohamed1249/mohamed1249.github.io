@@ -1,0 +1,100 @@
+{% assign mode = site.availability | default: "seeking" | downcase %}
+{% assign company = site.current_company | default: "my team" %}
+{% if company == "" %}{% assign company = "my team" %}{% endif %}
+
+<div class="ma-scene-bar">
+  <button
+    type="button"
+    id="ma-scene-toggle"
+    class="ma-scene-bar__btn"
+    title="Click to preview sky moods (Clear, Golden Hour, Night, Overcast, Rain)"
+    aria-label="Current sky scene. Activate to preview weather moods."
+  >
+    <span class="ma-scene-bar__dot" aria-hidden="true"></span>
+    <span id="ma-scene-label">SCENE 01 · CLEAR SKY</span>
+  </button>
+  <span class="ma-scene-bar__right">DATA SCIENCE · MACHINE LEARNING · APPLIED AI</span>
+</div>
+
+<header id="ma-hero-sky" class="ma-sky" data-scene="sunny">
+  <div class="ma-sky__stars" aria-hidden="true"></div>
+  <div class="ma-sky__orb" aria-hidden="true"></div>
+  <div class="ma-sky__cloud ma-sky__cloud--1" aria-hidden="true"></div>
+  <div class="ma-sky__cloud ma-sky__cloud--2" aria-hidden="true"></div>
+  <div class="ma-sky__cloud ma-sky__cloud--3" aria-hidden="true"></div>
+  <div class="ma-sky__rain" aria-hidden="true"></div>
+  <div class="ma-sky__sea" aria-hidden="true"></div>
+
+  <div class="ma-hero-header">
+    <a class="ma-brand" href="{{ '/' | relative_url }}">
+      {% if site.logo %}
+        <img src="{{ site.logo | relative_url }}" alt="">
+      {% endif %}
+      <span>M. Abdulsalam</span>
+    </a>
+
+    <nav class="ma-hero-nav" aria-label="Primary navigation">
+      <a href="#work">Work</a>
+      <a href="#career">Career</a>
+      <a href="{{ '/articles/' | relative_url }}">Articles</a>
+      <a href="{{ '/about/' | relative_url }}">About</a>
+      <a href="{{ '/now/' | relative_url }}">Now</a>
+      <a href="{{ '/creative/' | relative_url }}" class="ma-hero-nav__creative">Creative</a>
+      <a
+        href="{{ '/assets/files/muhammad-abdulsalam-data-scientist-resume.pdf' | relative_url }}"
+        class="ma-hero-nav__resume"
+      >Résumé</a>
+    </nav>
+  </div>
+
+  <div class="ma-hero-grid">
+    <div class="ma-hero__copy">
+      {% if mode == "settled" %}
+        <div class="ma-availability">
+          <span class="ma-availability__dot ma-availability__dot--settled" aria-hidden="true"></span>
+          <span>Currently building at {{ company }}</span>
+        </div>
+      {% else %}
+        <div class="ma-availability">
+          <span class="ma-availability__dot ma-availability__dot--seeking" aria-hidden="true"></span>
+          <span>Open to data science &amp; AI engineering roles</span>
+        </div>
+      {% endif %}
+
+      <h1 class="ma-hero__title">Muhammad<br>Abdulsalam</h1>
+
+      <p class="ma-hero__lead">
+        A data scientist focused on analysis, machine learning, statistical thinking, dashboards, and practical data products.
+      </p>
+
+      <p class="ma-hero__sub">
+        Turning messy data, experiments, and applied AI into clear evidence and usable decisions.
+      </p>
+
+      <div class="ma-hero__actions">
+        <a class="ma-btn ma-btn--cream" href="#work">See latest work</a>
+        <a
+          class="ma-btn ma-btn--espresso"
+          href="{{ '/assets/files/muhammad-abdulsalam-data-scientist-resume.pdf' | relative_url }}"
+        >Download résumé</a>
+      </div>
+    </div>
+
+    <figure class="ma-arch-portrait">
+      <img
+        src="{{ '/assets/images/muhammad-portrait-2026.jpg' | relative_url }}"
+        alt="Portrait of Muhammad Abdulsalam"
+        width="615"
+        height="1024"
+        fetchpriority="high"
+      >
+    </figure>
+  </div>
+</header>
+
+<div class="ma-cred-strip" aria-label="Professional summary">
+  <span>Freelance DS &amp; AI · 2022–Apr 2025</span>
+  <span>AI Engineer, Say Hai · Apr 2023–Apr 2025</span>
+  <span>AI &amp; Data Structures TA · 2024–2025</span>
+  <span>MSc Data Science, Cairo University (in progress)</span>
+</div>

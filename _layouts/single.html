@@ -2,6 +2,10 @@
 layout: default
 ---
 {%- assign locale = page.locale | default: layout.locale | default: site.locale %}
+{%- assign is_creative_page = false -%}
+{%- if page.url == '/creative/' or page.url == '/writing/' or page.url == '/art/' or page.url == '/music/' or page.url == '/books/' or page.url == '/ideas/' -%}
+  {%- assign is_creative_page = true -%}
+{%- endif -%}
 
 {% if page.header.overlay_color or page.header.overlay_image or page.header.image %}
   {% include page__hero.html locale=locale %}
@@ -29,8 +33,19 @@ layout: default
     {% if page.last_modified_at %}<meta itemprop="dateModified" content="{{ page.last_modified_at | date_to_xmlschema }}">{% endif %}
 
     <div class="page__inner-wrap">
+      {% if is_creative_page %}
+        {% include creative-subnav.html %}
+      {% endif %}
+
+      {% if page.collection == 'projects' %}
+        <a class="ma-project-back" href="{{ '/ai-data/' | relative_url }}">&larr; Back to all projects</a>
+      {% endif %}
+
       {% unless page.header.overlay_color or page.header.overlay_image %}
         <header>
+          {% if page.kicker %}
+            <div class="ma-kicker">{{ page.kicker }}</div>
+          {% endif %}
           {% if page.title -%}
           <h1 id="page-title" class="page__title p-name" itemprop="headline">
             <a href="{{ page.url | absolute_url }}" itemprop="url">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</a>
@@ -39,6 +54,53 @@ layout: default
           {% include page__meta.html locale=locale %}
         </header>
       {% endunless %}
+
+      {% if page.collection == 'projects' %}
+        {% assign status_raw = page.status | default: "Documented" %}
+        {% assign status_lc = status_raw | downcase %}
+        {% assign status_mod = "ma-status--production" %}
+        {% if status_lc contains "completed" %}
+          {% assign status_mod = "ma-status--completed" %}
+        {% elsif status_lc contains "prototype" or status_lc contains "early" or status_lc contains "beta" %}
+          {% assign status_mod = "ma-status--prototype" %}
+        {% endif %}
+
+        <div class="ma-project-banner">
+          <div class="ma-project-banner__top">
+            <span class="ma-status {{ status_mod }}">{{ status_raw }}</span>
+            {% if page.field %}<span>Track: <strong>{{ page.field }}</strong></span>{% endif %}
+            {% if page.date %}
+              <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %Y" }}</time>
+            {% endif %}
+          </div>
+
+          {% if page.excerpt %}
+            <p class="ma-project-banner__excerpt">{{ page.excerpt | markdownify | strip_html }}</p>
+          {% endif %}
+
+          {% if page.tools %}
+            <div class="ma-project-banner__tools" aria-label="Tools and technologies">
+              {% for tool in page.tools %}
+                <span class="ma-chip">{{ tool }}</span>
+              {% endfor %}
+            </div>
+          {% endif %}
+
+          {% if page.github or page.kaggle or page.demo %}
+            <div class="ma-project-banner__actions">
+              {% if page.github %}
+                <a class="ma-btn ma-btn--jasmine" href="{{ page.github }}" rel="noopener noreferrer">View on GitHub &nearr;</a>
+              {% endif %}
+              {% if page.kaggle %}
+                <a class="ma-btn ma-btn--outline" href="{{ page.kaggle }}" rel="noopener noreferrer">Kaggle Notebook &nearr;</a>
+              {% endif %}
+              {% if page.demo %}
+                <a class="ma-btn ma-btn--outline" href="{{ page.demo }}" rel="noopener noreferrer">Live Demo &nearr;</a>
+              {% endif %}
+            </div>
+          {% endif %}
+        </div>
+      {% endif %}
 
       <section class="page__content e-content" itemprop="text">
         {% if page.toc %}
@@ -61,7 +123,7 @@ layout: default
         {% include page__date.html locale=locale %}
       </footer>
 
-      {% if page.share %}{% include social-share.html locale=locale %}{% endif %}
+      {% if page.share and page.collection != 'projects' %}{% include social-share.html locale=locale %}{% endif %}
 
       {% include post_pagination.html locale=locale %}
     </div>
@@ -78,10 +140,8 @@ layout: default
     {% endif %}
   </article>
 
-  {% comment %}<!-- only show related on a post page when `related: true` -->{% endcomment %}
   {% if page.id and page.related and site.related_posts.size > 0 %}
     {% include page__related.html locale=locale posts=site.related_posts %}
-  {% comment %}<!-- otherwise show recent posts if no related when `related: true` -->{% endcomment %}
   {% elsif page.id and page.related %}
     {% include page__related.html locale=locale posts=site.posts %}
   {% endif %}

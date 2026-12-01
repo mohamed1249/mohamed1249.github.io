@@ -1,16 +1,14 @@
-# main links
+# Primary navigation
 main:
-  - title: "Projects"
+  - title: "Work"
     url: /ai-data/
+  - title: "Career"
+    url: /career/
   - title: "Articles"
     url: /articles/
   - title: "About"
     url: /about/
   - title: "Now"
     url: /now/
-  - title: "Writing"
-    url: /writing/
-  - title: "Art"
-    url: /art/
-  - title: "Music"
-    url: /music/
+  - title: "Creative"
+    url: /creative/

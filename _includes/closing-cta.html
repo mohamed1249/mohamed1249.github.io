@@ -1,0 +1,30 @@
+{% assign mode = site.availability | default: "seeking" | downcase %}
+{% assign company = site.current_company | default: "my team" %}
+{% if company == "" %}{% assign company = "my team" %}{% endif %}
+
+{% if mode == "settled" %}
+<section class="ma-closing ma-closing--settled" aria-label="Contact">
+  <h2>Currently building at {{ company }}</h2>
+  <p>
+    Happy to talk about collaborations, teaching, technical exchanges, and selected consulting work.
+  </p>
+  <div class="ma-closing__actions">
+    <a class="ma-btn ma-btn--jasmine" href="mailto:{{ site.author.email | default: 'mohameedmtmn@gmail.com' }}">Say hello</a>
+    <a class="ma-btn ma-btn--outline" href="{{ '/articles/' | relative_url }}">Read articles</a>
+    <a class="ma-btn ma-btn--outline" href="https://github.com/mohamed1249" rel="noopener noreferrer">GitHub</a>
+  </div>
+</section>
+{% else %}
+<section class="ma-closing ma-closing--seeking" aria-label="Hiring and contact">
+  <h2>Looking for the right team</h2>
+  <p>
+    Data science and AI engineering roles — Egypt on-site or hybrid, and remote worldwide. Send a role or problem and I will reply with how I would approach it.
+  </p>
+  <div class="ma-closing__actions">
+    <a class="ma-btn ma-btn--cream" href="mailto:{{ site.author.email | default: 'mohameedmtmn@gmail.com' }}">{{ site.author.email | default: "mohameedmtmn@gmail.com" }}</a>
+    <a class="ma-btn ma-btn--ghost-light" href="{{ '/assets/files/muhammad-abdulsalam-data-scientist-resume.pdf' | relative_url }}">Download résumé</a>
+    <a class="ma-btn ma-btn--ghost-light" href="https://www.linkedin.com/in/muhammad-abdulsalam-b127641b9/" rel="noopener noreferrer">LinkedIn</a>
+    <a class="ma-btn ma-btn--ghost-light" href="https://github.com/mohamed1249" rel="noopener noreferrer">GitHub</a>
+  </div>
+</section>
+{% endif %}

@@ -1,16 +1,33 @@
 ---
-title: "Published Articles"
+title: "Articles & Reading Notes"
+kicker: "Technical Writing"
 permalink: /articles/
 classes: wide
+show_closing_cta: true
 ---
 
 <p class="page-intro">
-Technical articles, public notes, and longer explanations I have published outside the portfolio.
+Technical articles, statistical thinking notes, and chapter-by-chapter reflections on asking sharper questions in data work.
 </p>
+
+## Structured Reading Notes
+
+<section class="reading-shelf">
+  <p class="kicker">Book Study · 19 Chapter Notes</p>
+  <h2>Becoming a Data Head</h2>
+  <p>
+    Chapter-by-chapter reading notes and practical takeaways on statistical thinking, machine learning pitfalls, arguing with the data, and communicating clearly with stakeholders.
+  </p>
+  <div class="reading-shelf__actions">
+    <a class="ma-btn ma-btn--jasmine" href="/books/becoming-a-data-head/">Read the 19 chapter notes</a>
+  </div>
+</section>
+
+## Published Articles &amp; Notes
 
 <section class="article-list" aria-label="Published articles">
   <article class="writing-note">
-    <p class="kicker">18 July 2025 . LinkedIn Article . Machine Learning</p>
+    <p class="kicker">18 July 2025 · LinkedIn Article · Machine Learning</p>
     <h2>Why XGBoost Is Still My Go-To Model for Tabular Data</h2>
     <p>
       A practical note on why XGBoost remains one of my favorite models for structured business data:
@@ -21,7 +38,7 @@ Technical articles, public notes, and longer explanations I have published outsi
   </article>
 
   <article class="writing-note">
-    <p class="kicker">1 July 2025 . LinkedIn Article . Statistics . Decision Making</p>
+    <p class="kicker">1 July 2025 · LinkedIn Article · Statistics · Decision Making</p>
     <h2>Statistics Isn't Just for Data Scientists, It's for Anyone Who Wants to Think Clearly</h2>
     <p>
       A public note on statistics as a practical thinking tool: not just formulas for data scientists,
@@ -31,8 +48,8 @@ Technical articles, public notes, and longer explanations I have published outsi
   </article>
 
   <article class="writing-note">
-    <p class="kicker">12 June 2025 . LinkedIn Post . Critical Thinking . Better Questions</p>
-    <h2>Ask the Annoying Questions - They're Actually Useful</h2>
+    <p class="kicker">12 June 2025 · LinkedIn Post · Critical Thinking · Better Questions</p>
+    <h2>Ask the Annoying Questions — They're Actually Useful</h2>
     <p>
       A short reflection on why the questions that feel inconvenient, obvious, or annoying are often
       the ones that expose assumptions, sharpen the work, and keep projects honest.
@@ -41,7 +58,7 @@ Technical articles, public notes, and longer explanations I have published outsi
   </article>
 
   <article class="writing-note">
-    <p class="kicker">10 June 2025 . LinkedIn Post . Data Science . Learning by Doing</p>
+    <p class="kicker">10 June 2025 · LinkedIn Post · Data Science · Learning by Doing</p>
     <h2>Data Science, Data Analysis, and Learning by Doing</h2>
     <p>
       A LinkedIn note on building practical data skills through hands-on work: learning by doing,
@@ -51,8 +68,8 @@ Technical articles, public notes, and longer explanations I have published outsi
   </article>
 
   <article class="writing-note">
-    <p class="kicker">9 June 2025 . LinkedIn Post . Data Communication . Plain Language</p>
-    <h2>Data Jargon Is Confusing - and That's a Problem</h2>
+    <p class="kicker">9 June 2025 · LinkedIn Post · Data Communication · Plain Language</p>
+    <h2>Data Jargon Is Confusing — and That's a Problem</h2>
     <p>
       A short note on why data work needs clearer language: the point is not to sound technical,
       but to make analysis understandable enough that people can actually use it.
@@ -61,8 +78,8 @@ Technical articles, public notes, and longer explanations I have published outsi
   </article>
 
   <article class="writing-note">
-    <p class="kicker">8 June 2025 . LinkedIn Post . Projects . Execution</p>
-    <h2>Passion Isn't Enough - Why Smart Projects Need More</h2>
+    <p class="kicker">8 June 2025 · LinkedIn Post · Projects · Execution</p>
+    <h2>Passion Isn't Enough — Why Smart Projects Need More</h2>
     <p>
       A reflection on why strong projects need more than excitement: clear thinking, scope,
       evidence, iteration, and the discipline to turn an idea into something useful.
@@ -71,7 +88,7 @@ Technical articles, public notes, and longer explanations I have published outsi
   </article>
 
   <article class="writing-note">
-    <p class="kicker">23 December 2024 . LinkedIn Post . n8n Automation . AI Engineering</p>
+    <p class="kicker">23 December 2024 · LinkedIn Post · n8n Automation · AI Engineering</p>
     <h2>n8n Automation and AI Engineering</h2>
     <p>
       A LinkedIn post connected to the Product Conversation Hub work: using automation,
@@ -81,7 +98,7 @@ Technical articles, public notes, and longer explanations I have published outsi
   </article>
 
   <article class="writing-note">
-    <p class="kicker">12 December 2024 . LinkedIn Post . Deep Learning . Practice</p>
+    <p class="kicker">12 December 2024 · LinkedIn Post · Deep Learning · Practice</p>
     <h2>In Deep Learning, One Key to Success Is Practice</h2>
     <p>
       A LinkedIn note on deep learning as a practical discipline: understanding the concepts matters,
@@ -91,7 +108,7 @@ Technical articles, public notes, and longer explanations I have published outsi
   </article>
 
   <article class="writing-note">
-    <p class="kicker">16 September 2024 . LinkedIn Post . Deep Learning . PyTorch . TensorFlow</p>
+    <p class="kicker">16 September 2024 · LinkedIn Post · Deep Learning · PyTorch · TensorFlow</p>
     <h2>Deep Learning, PyTorch, and TensorFlow</h2>
     <p>
       A LinkedIn post from the deep-learning learning path that connects to the PyTorch project work:

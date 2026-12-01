@@ -14,20 +14,26 @@
 # remote_theme           : "mmistakes/minimal-mistakes"
 minimal_mistakes_skin    : "dark" # "air", "aqua", "contrast", "dark", "dirt", "neon", "mint", "plum", "sunrise", "catppuccin_latte", "catppuccin_mocha"
 
+# Availability Switch ("seeking" or "settled")
+# - "seeking": shows green "Open to roles" indicator and employer closing CTA with resume/email/LinkedIn/GitHub
+# - "settled": shows "Currently building at <current_company>" and a calm, non-job-hunting closing section
+availability             : "seeking"
+current_company          : ""
+
 # Site Settings
 locale                   : "en-US"
 direction                : # "ltr" (default), "rtl" # set the direction of the page
 title                    : "Muhammad Abdulsalam"
-title_separator          : "-"
-subtitle                 : "AI, data, poetry, music, and the strange weather of being human."
+title_separator          : "—"
+subtitle                 : "Data Scientist & AI Engineer — analysis, machine learning, statistical thinking, and practical data products."
 name                     : "Muhammad Abdulsalam"
-description              : "The digital archive of Muhammad Abdulsalam: AI engineer, data scientist, poet, writer, thinker, artist, and music lover."
+description              : "Portfolio of Muhammad Abdulsalam: Data Scientist and AI Engineer building analysis workflows, machine-learning models, statistical studies, dashboards, and applied AI systems."
 url                      : "https://mohamed1249.github.io" # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : # the subpath of your site, e.g. "/blog"
-repository               : # GitHub username/repo-name e.g. "mmistakes/minimal-mistakes"
+repository               : "mohamed1249/mohamed1249.github.io"
 teaser                   : # path of fallback teaser image, e.g. "/assets/images/500x300.png"
 logo                     : "/assets/images/white-raven-logo.png" # path of logo image to display in the masthead
-masthead_title           : "Muhammad Abdulsalam"
+masthead_title           : "M. Abdulsalam"
 breadcrumbs              : # true, false (default)
 words_per_minute         : 200
 enable_copy_code_button  : # true, false (default)
@@ -122,8 +128,8 @@ analytics:
 # Site Author
 author:
   name             : "Muhammad Abdulsalam"
-  avatar           : # path of avatar image, e.g. "/assets/images/bio-photo.jpg"
-  bio              : "AI engineer and data scientist with a poet's habit of listening closely."
+  avatar           : "/assets/images/muhammad-portrait-2026.jpg"
+  bio              : "Data Scientist and AI Engineer focused on analysis, machine learning, statistical thinking, and practical data products."
   location         : "Cairo, Egypt"
   email            : "mohameedmtmn@gmail.com"
   # fediverse      : "@you@instance.social"  # used for fediverse:creator meta tag
@@ -134,58 +140,31 @@ author:
     - label: "LinkedIn"
       icon: "fab fa-fw fa-linkedin"
       url: "https://www.linkedin.com/in/muhammad-abdulsalam-b127641b9/"
-    - label: "Upwork"
-      icon: "fas fa-fw fa-briefcase"
-      url: "https://www.upwork.com/freelancers/~013038ca3df5c0c143"
-    - label: "Kaggle"
-      icon: "fab fa-fw fa-kaggle"
-      url: "https://www.kaggle.com/ma12492002/code"
     - label: "GitHub"
       icon: "fab fa-fw fa-github"
       url: "https://github.com/mohamed1249"
-    - label: "Instagram"
-      icon: "fab fa-fw fa-instagram"
-      url: "https://www.instagram.com/salam9.1/"
-    - label: "Spotify"
-      icon: "fab fa-fw fa-spotify"
-      url: "https://open.spotify.com/playlist/48eiTVTw1XtjshzxKaY0TI"
-    - label: "X"
-      icon: "fab fa-fw fa-square-x-twitter"
-      url: "https://x.com/M_A20024444"
+    - label: "Kaggle"
+      icon: "fab fa-fw fa-kaggle"
+      url: "https://www.kaggle.com/ma12492002/code"
 
 # Site Footer
 footer:
   links:
-    - label: "Substack"
-      icon: "fas fa-fw fa-pen-nib"
-      url: "https://substack.com/@salamelshwaff"
     - label: "Email"
       icon: "fas fa-fw fa-square-envelope"
       url: "mailto:mohameedmtmn@gmail.com"
-    - label: "GitHub"
-      icon: "fab fa-fw fa-github"
-      url: "https://github.com/mohamed1249"
     - label: "LinkedIn"
       icon: "fab fa-fw fa-linkedin"
       url: "https://www.linkedin.com/in/muhammad-abdulsalam-b127641b9/"
-    - label: "Upwork"
-      icon: "fas fa-fw fa-briefcase"
-      url: "https://www.upwork.com/freelancers/~013038ca3df5c0c143"
+    - label: "GitHub"
+      icon: "fab fa-fw fa-github"
+      url: "https://github.com/mohamed1249"
     - label: "Kaggle"
       icon: "fab fa-fw fa-kaggle"
       url: "https://www.kaggle.com/ma12492002/code"
-    - label: "Resume"
+    - label: "Résumé"
       icon: "fas fa-fw fa-file-pdf"
       url: "/assets/files/muhammad-abdulsalam-data-scientist-resume.pdf"
-    - label: "Spotify"
-      icon: "fab fa-fw fa-spotify"
-      url: "https://open.spotify.com/playlist/48eiTVTw1XtjshzxKaY0TI"
-    - label: "Instagram"
-      icon: "fab fa-fw fa-instagram"
-      url: "https://www.instagram.com/salam9.1/"
-    - label: "X"
-      icon: "fab fa-fw fa-square-x-twitter"
-      url: "https://x.com/M_A20024444"
   since: "2026"
 
 

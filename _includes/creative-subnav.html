@@ -1,0 +1,9 @@
+<nav class="ma-creative-subnav" aria-label="Creative archive navigation">
+  <span class="ma-creative-subnav__label">Personal Archive</span>
+  <a href="{{ '/creative/' | relative_url }}" {% if page.url == '/creative/' %}class="is-active" aria-current="page"{% endif %}>Overview</a>
+  <a href="{{ '/writing/' | relative_url }}" {% if page.url == '/writing/' %}class="is-active" aria-current="page"{% endif %}>Poetry &amp; Writing</a>
+  <a href="{{ '/art/' | relative_url }}" {% if page.url == '/art/' %}class="is-active" aria-current="page"{% endif %}>Visual Art</a>
+  <a href="{{ '/music/' | relative_url }}" {% if page.url == '/music/' %}class="is-active" aria-current="page"{% endif %}>Playlists &amp; Music</a>
+  <a href="{{ '/books/' | relative_url }}" {% if page.url == '/books/' %}class="is-active" aria-current="page"{% endif %}>Books</a>
+  <a href="{{ '/ideas/' | relative_url }}" {% if page.url == '/ideas/' %}class="is-active" aria-current="page"{% endif %}>Ideas</a>
+</nav>

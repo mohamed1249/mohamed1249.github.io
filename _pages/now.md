@@ -1,7 +1,9 @@
 ---
 title: "Now"
+kicker: "Current Season"
 permalink: /now/
 classes: wide
+show_closing_cta: true
 ---
 
 <p class="page-intro">
