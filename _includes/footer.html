@@ -1,21 +1,46 @@
-{% assign locale = include.locale | default: site.locale %}
-{% if site.footer.links %}
-<div class="page__footer-follow">
-  <ul class="social-icons">
-    {% if site.data.ui-text[locale].follow_label %}
-      <li><strong>{{ site.data.ui-text[locale].follow_label }}</strong></li>
-    {% endif %}
+{% assign sorted_projects_count = site.projects | size %}
 
-    {% if site.footer.links %}
-      {% for link in site.footer.links %}
-        {% if link.label and link.url %}
-          <li><a href="{{ link.url }}" rel="nofollow noopener noreferrer{% if link.rel %} {{ link.rel }}{% endif %}"><i class="{{ link.icon | default: 'fas fa-link' }}" aria-hidden="true"></i> {{ link.label | escape_once | strip }}</a></li>
-        {% endif %}
-      {% endfor %}
-    {% endif %}
+<div class="ma-footer-tree">
+  <div class="ma-footer-tree__brand">
+    <a class="ma-footer-tree__name" href="{{ '/' | relative_url }}">
+      Muhammad Abdul<span>salam</span>
+    </a>
+    <p>
+      Data Scientist &amp; AI Engineer — applied AI systems, machine learning, statistics, analysis, and tools.
+    </p>
+  </div>
 
-  </ul>
+  <nav class="ma-footer-tree__col" aria-label="Portfolio sections">
+    <div class="ma-footer-tree__heading">Portfolio</div>
+    <a href="{{ '/' | relative_url }}">Home</a>
+    <a href="{{ '/ai-data/' | relative_url }}">All Work ({{ sorted_projects_count }})</a>
+    <a href="{{ '/career/' | relative_url }}">Career &amp; Toolkit</a>
+    <a href="{{ '/articles/' | relative_url }}">Articles</a>
+    <a href="{{ '/books/becoming-a-data-head/' | relative_url }}">Reading Notes (19)</a>
+    <a href="{{ '/about/' | relative_url }}">About</a>
+    <a href="{{ '/now/' | relative_url }}">Now</a>
+  </nav>
+
+  <nav class="ma-footer-tree__col" aria-label="Project tracks">
+    <div class="ma-footer-tree__heading">Work by Track</div>
+    <a href="{{ '/ai-data/#ai' | relative_url }}">Applied AI Systems</a>
+    <a href="{{ '/ai-data/#ml' | relative_url }}">Machine Learning</a>
+    <a href="{{ '/ai-data/#stats' | relative_url }}">Statistics &amp; A/B</a>
+    <a href="{{ '/ai-data/#eda' | relative_url }}">Analysis &amp; Dashboards</a>
+    <a href="{{ '/ai-data/#tool' | relative_url }}">Tools &amp; Packages</a>
+    <a href="{{ '/creative/' | relative_url }}" class="ma-footer-tree__creative">Creative Archive</a>
+  </nav>
+
+  <nav class="ma-footer-tree__col" aria-label="Direct links">
+    <div class="ma-footer-tree__heading">Connect</div>
+    <a href="mailto:{{ site.author.email | default: 'mohameedmtmn@gmail.com' }}">Email</a>
+    <a href="https://www.linkedin.com/in/muhammad-abdulsalam-b127641b9/" rel="noopener noreferrer">LinkedIn</a>
+    <a href="https://github.com/mohamed1249" rel="noopener noreferrer">GitHub</a>
+    <a href="https://www.kaggle.com/ma12492002/code" rel="noopener noreferrer">Kaggle</a>
+    <a href="{{ '/assets/files/muhammad-abdulsalam-data-scientist-resume.pdf' | relative_url }}">Download Résumé (PDF)</a>
+  </nav>
 </div>
-{% endif %}
 
-<div class="page__footer-copyright">&copy; {% assign site_time = site.time | date: '%Y' %}{% if site.footer.since and site_time != site.footer.since %}{{ site.footer.since }} - {% endif %}{{ site_time }} <a href="{{ site.copyright_url | default: site.url }}">{{ site.copyright | default: site.title | escape_once | strip }}</a>. {{ site.data.ui-text[locale].powered_by | default: "Powered by" }} <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/jekyll-themes/minimal-mistakes/" rel="nofollow">Minimal Mistakes</a>.</div>
+<div class="ma-footer-bottom">
+  <span>&copy; {{ site.time | date: '%Y' }} Muhammad Abdulsalam · Cairo, Egypt</span>
+</div>

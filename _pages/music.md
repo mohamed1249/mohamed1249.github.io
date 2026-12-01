@@ -1,5 +1,6 @@
 ---
-title: "Playlists + Music"
+title: "Playlists & Music"
+kicker: "Soundtracks"
 permalink: /music/
 classes: wide
 ---

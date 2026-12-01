@@ -1,0 +1,41 @@
+{% assign sorted_projects = site.projects | sort: "date" | reverse %}
+{% assign current_idx = nil %}
+{% for p in sorted_projects %}
+  {% if p.url == page.url %}
+    {% assign current_idx = forloop.index0 %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+
+{% if current_idx != nil %}
+  {% assign newer_idx = current_idx | minus: 1 %}
+  {% assign older_idx = current_idx | plus: 1 %}
+  {% if current_idx > 0 %}
+    {% assign newer_project = sorted_projects[newer_idx] %}
+  {% endif %}
+  {% assign older_project = sorted_projects[older_idx] %}
+
+  <nav class="ma-project-trail" aria-label="Browse other projects">
+    <div class="ma-project-trail__slot">
+      {% if newer_project %}
+        <a class="ma-project-trail__card" href="{{ newer_project.url | relative_url }}">
+          <span class="ma-project-trail__dir">&larr; Newer build{% if newer_project.field %} · {{ newer_project.field }}{% endif %}</span>
+          <strong>{{ newer_project.title }}</strong>
+        </a>
+      {% endif %}
+    </div>
+
+    <a class="ma-project-trail__all" href="{{ '/ai-data/' | relative_url }}">
+      All {{ sorted_projects.size }} projects
+    </a>
+
+    <div class="ma-project-trail__slot ma-project-trail__slot--next">
+      {% if older_project %}
+        <a class="ma-project-trail__card" href="{{ older_project.url | relative_url }}">
+          <span class="ma-project-trail__dir">Earlier build{% if older_project.field %} · {{ older_project.field }}{% endif %} &rarr;</span>
+          <strong>{{ older_project.title }}</strong>
+        </a>
+      {% endif %}
+    </div>
+  </nav>
+{% endif %}

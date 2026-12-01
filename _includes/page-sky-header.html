@@ -1,0 +1,88 @@
+{%- assign url_str = page.url | default: "" -%}
+{%- assign active_branch = "" -%}
+{%- if page.collection == "projects" or url_str == "/ai-data/" -%}
+  {%- assign active_branch = "/ai-data/" -%}
+{%- elsif url_str == "/career/" -%}
+  {%- assign active_branch = "/career/" -%}
+{%- elsif url_str == "/articles/" or url_str contains "/books/becoming-a-data-head/" -%}
+  {%- assign active_branch = "/articles/" -%}
+{%- elsif url_str == "/about/" -%}
+  {%- assign active_branch = "/about/" -%}
+{%- elsif url_str == "/now/" -%}
+  {%- assign active_branch = "/now/" -%}
+{%- elsif url_str == "/creative/" or url_str == "/writing/" or url_str == "/art/" or url_str == "/music/" or url_str == "/books/" or url_str == "/ideas/" -%}
+  {%- assign active_branch = "/creative/" -%}
+{%- endif -%}
+
+<header id="ma-hero-sky" class="ma-sky ma-sky--inner" data-scene="sunny">
+  <div class="ma-sky__stars" aria-hidden="true"></div>
+  <div class="ma-sky__orb ma-sky__orb--inner" aria-hidden="true"></div>
+  <div class="ma-sky__cloud ma-sky__cloud--1" aria-hidden="true"></div>
+  <div class="ma-sky__cloud ma-sky__cloud--2" aria-hidden="true"></div>
+  <div class="ma-sky__rain" aria-hidden="true"></div>
+  <div class="ma-sky__sea ma-sky__sea--inner" aria-hidden="true"></div>
+
+  <div class="ma-inner-header">
+    <a class="ma-inner-brand" href="{{ '/' | relative_url }}">
+      Muhammad Abdul<span class="ma-hero__nickname">salam</span>
+    </a>
+
+    <nav class="ma-hero-nav" aria-label="Primary navigation">
+      {%- for link in site.data.navigation.main -%}
+        <a
+          href="{{ link.url | relative_url }}"
+          class="{% if link.url == '/creative/' %}ma-hero-nav__creative {% endif %}{% if active_branch == link.url %}is-current{% endif %}"
+          {% if active_branch == link.url %}aria-current="page"{% endif %}
+        >{{ link.title }}</a>
+      {%- endfor -%}
+      <a
+        href="{{ '/assets/files/muhammad-abdulsalam-data-scientist-resume.pdf' | relative_url }}"
+        class="ma-hero-nav__resume"
+      >Résumé</a>
+    </nav>
+  </div>
+
+  <div class="ma-inner-hero">
+    <nav class="ma-crumb" aria-label="Breadcrumb">
+      <a href="{{ '/' | relative_url }}">Home</a>
+      {%- if page.collection == "projects" -%}
+        <span aria-hidden="true">/</span>
+        <a href="{{ '/ai-data/' | relative_url }}">Work</a>
+        {%- if page.field -%}
+          {%- assign field_lc = page.field | downcase -%}
+          {%- assign field_label = page.field -%}
+          {%- if page.field == "AI" -%}{%- assign field_label = "Applied AI" -%}
+          {%- elsif page.field == "ML" -%}{%- assign field_label = "Machine Learning" -%}
+          {%- elsif page.field == "Stats" -%}{%- assign field_label = "Statistics & A/B" -%}
+          {%- elsif page.field == "EDA" -%}{%- assign field_label = "Analysis & Dashboards" -%}
+          {%- elsif page.field == "Tool" -%}{%- assign field_label = "Tools & Packages" -%}
+          {%- endif -%}
+          <span aria-hidden="true">/</span>
+          <a href="{{ '/ai-data/#' | append: field_lc | relative_url }}">{{ field_label }}</a>
+        {%- endif -%}
+      {%- elsif url_str contains "/books/becoming-a-data-head/" and url_str != "/books/becoming-a-data-head/" -%}
+        <span aria-hidden="true">/</span>
+        <a href="{{ '/articles/' | relative_url }}">Articles</a>
+        <span aria-hidden="true">/</span>
+        <a href="{{ '/books/becoming-a-data-head/' | relative_url }}">Becoming a Data Head</a>
+      {%- elsif url_str == "/books/becoming-a-data-head/" -%}
+        <span aria-hidden="true">/</span>
+        <a href="{{ '/articles/' | relative_url }}">Articles</a>
+        <span aria-hidden="true">/</span>
+        <span>Reading Notes</span>
+      {%- elsif active_branch == "/creative/" and url_str != "/creative/" -%}
+        <span aria-hidden="true">/</span>
+        <a href="{{ '/creative/' | relative_url }}">Creative &amp; Personal</a>
+      {%- elsif page.kicker -%}
+        <span aria-hidden="true">/</span>
+        <span>{{ page.kicker }}</span>
+      {%- endif -%}
+    </nav>
+
+    {% if page.title %}
+      <h1 id="page-title" class="ma-inner-hero__title p-name" itemprop="headline">
+        {{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}
+      </h1>
+    {% endif %}
+  </div>
+</header>

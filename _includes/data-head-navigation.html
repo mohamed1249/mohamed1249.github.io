@@ -6,12 +6,33 @@
     {% assign next_index = chapter_index | plus: 1 %}
     {% assign previous_chapter = site.data.data_head_chapters[previous_index] %}
     {% assign next_chapter = site.data.data_head_chapters[next_index] %}
+
     <nav class="reading-navigation" aria-label="{% if include.position == 'bottom' %}Continue reading{% else %}Chapter navigation{% endif %}">
-      <a class="reading-navigation__index" href="{{ '/books/becoming-a-data-head/' | relative_url }}">All reading notes</a>
-      <span class="reading-navigation__progress">Note {{ chapter.number }} of {{ site.data.data_head_chapters.size }}</span>
+      <div class="reading-navigation__top">
+        <a class="reading-navigation__index" href="{{ '/books/becoming-a-data-head/' | relative_url }}">&larr; All {{ site.data.data_head_chapters.size }} chapter notes</a>
+
+        <label class="reading-navigation__jump">
+          <span class="reading-navigation__progress">Note {{ chapter.number }} of {{ site.data.data_head_chapters.size }}:</span>
+          <select onchange="if(this.value) window.location.href=this.value;" aria-label="Jump to chapter note">
+            {% for ch in site.data.data_head_chapters %}
+              <option
+                value="{{ '/books/becoming-a-data-head/' | append: ch.slug | append: '/' | relative_url }}"
+                {% if ch.slug == chapter_slug %}selected{% endif %}
+              >{{ ch.number | prepend: '0' | slice: -2, 2 }} · {{ ch.title }}</option>
+            {% endfor %}
+          </select>
+        </label>
+      </div>
+
       <div class="reading-navigation__steps">
-        {% if chapter_index > 0 %}<a href="{{ '/books/becoming-a-data-head/' | append: previous_chapter.slug | append: '/' | relative_url }}">&larr; {{ previous_chapter.title }}</a>{% endif %}
-        {% if next_chapter %}<a href="{{ '/books/becoming-a-data-head/' | append: next_chapter.slug | append: '/' | relative_url }}">{{ next_chapter.title }} &rarr;</a>{% endif %}
+        {% if chapter_index > 0 %}
+          <a href="{{ '/books/becoming-a-data-head/' | append: previous_chapter.slug | append: '/' | relative_url }}">&larr; {{ previous_chapter.title }}</a>
+        {% else %}
+          <span></span>
+        {% endif %}
+        {% if next_chapter %}
+          <a href="{{ '/books/becoming-a-data-head/' | append: next_chapter.slug | append: '/' | relative_url }}">{{ next_chapter.title }} &rarr;</a>
+        {% endif %}
       </div>
     </nav>
   {% endif %}

@@ -1,5 +1,6 @@
 ---
-title: "Experiments + Ideas"
+title: "Experiments & Ideas"
+kicker: "Open Threads"
 permalink: /ideas/
 classes: wide
 ---

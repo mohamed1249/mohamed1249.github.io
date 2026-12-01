@@ -1,5 +1,6 @@
 ---
-title: "Books + Inspirations"
+title: "Books & Inspirations"
+kicker: "Reading Shelves"
 permalink: /books/
 classes: wide
 ---

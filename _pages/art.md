@@ -1,5 +1,6 @@
 ---
-title: "Drawings + Visual Art"
+title: "Drawings & Visual Art"
+kicker: "Visual Notebook"
 permalink: /art/
 classes: wide
 ---

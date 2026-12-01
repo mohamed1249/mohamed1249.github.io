@@ -1,5 +1,6 @@
 ---
-title: "Poetry + Writings"
+title: "Poetry & Writings"
+kicker: "Poetry · Essays · Reviews"
 permalink: /writing/
 classes: wide
 ---

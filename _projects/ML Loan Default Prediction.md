@@ -13,11 +13,6 @@ kaggle: https://www.kaggle.com/code/ma12492002/ml-loan-default-prediction/notebo
 excerpt: "This is a Kaggle competition notebook that builds a machine learning classifier to predict loan default outcomes (i.e., whether a loan will result in a loss, and how much). It was submitted to the Loan Default Prediction competition on Kaggle."
 ---
 
-Here's a comprehensive description of the project:
-
-
----
-
 ### Dataset
 - **Train set:** `train_v2.csv.zip` — indexed by `id`, contains loan features and a `loss` target column.
 - **Test set:** `test_v2.csv.zip` — same features, no target; used for final predictions.
