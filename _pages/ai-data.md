@@ -8,7 +8,7 @@ excerpt: "Applied AI systems, machine-learning models, statistical studies, EDA 
 ---
 
 <p class="page-intro">
-Applied AI systems, machine-learning experiments, statistical studies, exploratory analysis and dashboards, and Python tools built across 68 documented projects.
+Applied AI systems, machine-learning experiments, statistical studies, exploratory analysis and dashboards, and Python tools built across {{ site.projects.size }} documented projects.
 </p>
 
 {% assign projects = site.projects | sort: "date" | reverse %}

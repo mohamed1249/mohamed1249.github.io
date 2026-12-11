@@ -1,0 +1,279 @@
+<svg id="cruella-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="100%" height="auto" role="img" aria-label="Cruella System Workflow">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 z" fill="#4f635c" />
+    </marker>
+    <marker id="arr-ai" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 z" fill="#176b61" />
+    </marker>
+    <marker id="arr-db" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 z" fill="#8b6b32" />
+    </marker>
+    <filter id="card-shadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#142822" flood-opacity="0.06" />
+    </filter>
+  </defs>
+
+  <style>
+    text { font-family: 'Segoe UI', Inter, system-ui, Arial, sans-serif; }
+    .canvas { fill: #f8f9f5; }
+    .h-title { font-size: 25px; font-weight: 750; fill: #162b25; letter-spacing: -0.4px; }
+    .h-sub { font-size: 14px; font-weight: 500; fill: #5a6f67; }
+    .band-1 { fill: #eff3ec; stroke: #d4ddd0; stroke-width: 1.5; }
+    .band-2 { fill: #f6f2e7; stroke: #e1d6bc; stroke-width: 1.5; }
+    .band-3 { fill: #eaf3f0; stroke: #c5dbd4; stroke-width: 1.5; }
+    .band-title { font-size: 14px; font-weight: 750; letter-spacing: 1.1px; fill: #1e3830; }
+    .band-sub { font-size: 13px; font-weight: 500; fill: #5c7068; }
+    .card { fill: #ffffff; stroke: #c2cfc7; stroke-width: 1.5; filter: url(#card-shadow); }
+    .card-gate { fill: #fffdf5; stroke: #d4a13a; stroke-width: 1.8; filter: url(#card-shadow); }
+    .card-db { fill: #fffdf8; stroke: #cfb98c; stroke-width: 1.8; filter: url(#card-shadow); }
+    .card-ai { fill: #ffffff; stroke: #176b61; stroke-width: 2.2; filter: url(#card-shadow); }
+    .card-ui { fill: #176b61; stroke: #104e46; stroke-width: 1.8; filter: url(#card-shadow); }
+    .pill-step { fill: #edf2ef; }
+    .pill-ai { fill: #dff0ec; }
+    .pill-db { fill: #f5ebd6; }
+    .pill-gate { fill: #faefd4; }
+    .pill-ui { fill: #258277; }
+    .tag { font-size: 11px; font-weight: 700; letter-spacing: 0.7px; fill: #3f5950; }
+    .tag-ai { font-size: 11px; font-weight: 700; letter-spacing: 0.7px; fill: #115c53; }
+    .tag-db { font-size: 11px; font-weight: 700; letter-spacing: 0.7px; fill: #7c5b22; }
+    .tag-ui { font-size: 11px; font-weight: 700; letter-spacing: 0.7px; fill: #e3f5f2; }
+    .ct { font-size: 17px; font-weight: 700; fill: #162b25; }
+    .ct-ui { font-size: 17px; font-weight: 700; fill: #ffffff; }
+    .cb { font-size: 13px; font-weight: 450; fill: #51665e; }
+    .cb-ui { font-size: 13px; font-weight: 450; fill: #d7efeb; }
+    .arrow { fill: none; stroke: #4f635c; stroke-width: 2; marker-end: url(#arr); }
+    .arrow-ai { fill: none; stroke: #176b61; stroke-width: 2.2; marker-end: url(#arr-ai); }
+    .arrow-db { fill: none; stroke: #8b6b32; stroke-width: 1.8; stroke-dasharray: 6 4; marker-end: url(#arr-db); }
+    .arrow-bi { fill: none; stroke: #8b6b32; stroke-width: 1.8; stroke-dasharray: 6 4; marker-start: url(#arr-db); marker-end: url(#arr-db); }
+    .lbl { font-size: 12px; font-weight: 600; fill: #334a42; paint-order: stroke; stroke: #f8f9f5; stroke-width: 6px; stroke-linejoin: round; }
+    .lbl-band3 { font-size: 12px; font-weight: 600; fill: #175950; paint-order: stroke; stroke: #eaf3f0; stroke-width: 6px; stroke-linejoin: round; }
+  </style>
+
+  <!-- Canvas -->
+  <rect class="canvas" width="1600" height="900" rx="16" />
+
+  <!-- Header & Legend -->
+  <text class="h-title" x="44" y="46">Cruella — How It Works</text>
+  <text class="h-sub" x="355" y="45">From a single store link to a grounded bilingual sales assistant</text>
+
+  <g transform="translate(1038, 22)">
+    <rect x="0" y="0" width="168" height="32" rx="8" fill="#ffffff" stroke="#c2cfc7" stroke-width="1.5" />
+    <circle cx="18" cy="16" r="5" fill="#5c7068" />
+    <text class="cb" x="31" y="21" font-weight="600">Python Code (0 AI)</text>
+
+    <rect x="180" y="0" width="150" height="32" rx="8" fill="#fffdf8" stroke="#cfb98c" stroke-width="1.8" />
+    <circle cx="198" cy="16" r="5" fill="#b88c3e" />
+    <text class="cb" x="211" y="21" font-weight="600">MongoDB Store</text>
+
+    <rect x="342" y="0" width="182" height="32" rx="8" fill="#ffffff" stroke="#176b61" stroke-width="2.2" />
+    <circle cx="360" cy="16" r="5" fill="#176b61" />
+    <text class="cb" x="373" y="21" font-weight="600">3 Gemini AI Agents</text>
+  </g>
+
+  <!-- ==================== BAND BACKGROUNDS ==================== -->
+  <!-- Band 1: Store Onboarding -->
+  <rect class="band-1" x="36" y="74" width="1528" height="206" rx="16" />
+  <text class="band-title" x="60" y="103">1 · STORE ONBOARDING</text>
+  <text class="band-sub" x="262" y="103">Pure Python crawler · Zero AI calls during scraping</text>
+
+  <!-- Band 2: MongoDB -->
+  <rect class="band-2" x="36" y="326" width="1528" height="164" rx="16" />
+  <text class="band-title" x="60" y="355">2 · MONGODB STORAGE</text>
+  <text class="band-sub" x="256" y="355">Clean isolated database per store (abuauf, homzmart, mazaya, …) + cruella_workspace</text>
+
+  <!-- Band 3: Live Sales Chat -->
+  <rect class="band-3" x="36" y="536" width="1528" height="334" rx="16" />
+  <text class="band-title" x="60" y="565">3 · LIVE SALES CONVERSATION</text>
+  <text class="band-sub" x="318" y="565">Gemini 3.1 Flash Lite · 2 calls per new question · 0 calls on cache hit or "Show more"</text>
+
+  <!-- ==================== CROSS-BAND CONNECTORS (ZERO CROSSINGS) ==================== -->
+  <!-- Band 1 -> Band 2 -->
+  <path class="arrow-db" d="M485 256 V304 H1165 V374" />
+  <text class="lbl" x="770" y="298">store identity, info pages &amp; logo</text>
+
+  <path class="arrow-db" d="M1210 256 V374" />
+  <text class="lbl" x="1220" y="308">products &amp; checkpoints</text>
+
+  <path class="arrow-db" d="M1410 256 V374" />
+  <text class="lbl" x="1420" y="308">verified catalog</text>
+
+  <!-- Band 2 <-> Band 3 -->
+  <path class="arrow-bi" d="M165 474 V640" />
+  <text class="lbl" x="176" y="516">user profile &amp; chat memory</text>
+
+  <path class="arrow-db" d="M650 474 V512 H397 V640" />
+  <text class="lbl" x="470" y="506">5-min exact cache</text>
+
+  <path class="arrow-db" d="M1210 474 V512 H902 V640" />
+  <text class="lbl" x="978" y="506">verified products &amp; business pages</text>
+
+  <!-- ==================== BAND 1 CARDS (LEFT -> RIGHT) ==================== -->
+  <!-- Step 1 -->
+  <g transform="translate(60, 122)">
+    <rect class="card" width="252" height="134" rx="12" />
+    <rect class="pill-step" x="18" y="16" width="66" height="22" rx="6" />
+    <text class="tag" x="28" y="31">STEP 1</text>
+    <text class="ct" x="18" y="66">Store URL</text>
+    <text class="cb" x="18" y="91">Paste seller homepage</text>
+    <text class="cb" x="18" y="111">Creates isolated store DB</text>
+  </g>
+  <path class="arrow" d="M312 189 H350" />
+
+  <!-- Step 2 -->
+  <g transform="translate(352, 122)">
+    <rect class="card" width="266" height="134" rx="12" />
+    <rect class="pill-step" x="18" y="16" width="66" height="22" rx="6" />
+    <text class="tag" x="28" y="31">STEP 2</text>
+    <text class="ct" x="18" y="66">Context &amp; Brand First</text>
+    <text class="cb" x="18" y="91">Reads Homepage &amp; About first</text>
+    <text class="cb" x="18" y="111">Extracts store favicon &amp; logo</text>
+  </g>
+  <path class="arrow" d="M618 189 H656" />
+
+  <!-- Step 3 -->
+  <g transform="translate(658, 122)">
+    <rect class="card" width="272" height="134" rx="12" />
+    <rect class="pill-step" x="18" y="16" width="66" height="22" rx="6" />
+    <text class="tag" x="28" y="31">STEP 3</text>
+    <text class="ct" x="18" y="66">Smart URL Sampler</text>
+    <text class="cb" x="18" y="91">Groups sitemap URLs by pattern</text>
+    <text class="cb" x="18" y="111">Tests 3 samples · skips dead groups</text>
+  </g>
+  <path class="arrow" d="M930 189 H968" />
+
+  <!-- Step 4 -->
+  <g transform="translate(970, 122)">
+    <rect class="card" width="270" height="134" rx="12" />
+    <rect class="pill-step" x="18" y="16" width="66" height="22" rx="6" />
+    <text class="tag" x="28" y="31">STEP 4</text>
+    <text class="ct" x="18" y="66">Product &amp; Info Parser</text>
+    <text class="cb" x="18" y="91">Extracts Schema.org products,</text>
+    <text class="cb" x="18" y="111">variants, prices, stock &amp; policies</text>
+  </g>
+  <path class="arrow" d="M1240 189 H1278" />
+
+  <!-- Step 5 -->
+  <g transform="translate(1280, 122)">
+    <rect class="card-gate" width="260" height="134" rx="12" />
+    <rect class="pill-gate" x="18" y="16" width="106" height="22" rx="6" />
+    <text class="tag-db" x="28" y="31">QUALITY GATE</text>
+    <text class="ct" x="18" y="66">Verify &amp; Unlock</text>
+    <text class="cb" x="18" y="91">500+ items → Preview chat</text>
+    <text class="cb" x="18" y="111">100% verified → Full publish</text>
+  </g>
+
+  <!-- ==================== BAND 2 CARDS (MONGODB) ==================== -->
+  <!-- DB 1: Users & Chats -->
+  <g transform="translate(60, 374)">
+    <rect class="card-db" width="460" height="96" rx="12" />
+    <rect class="pill-db" x="18" y="14" width="136" height="22" rx="6" />
+    <text class="tag-db" x="28" y="29">cruella_workspace</text>
+    <text class="ct" x="18" y="58">Users &amp; Saved Conversations</text>
+    <text class="cb" x="18" y="80">Username sign-in, chat threads, active filters &amp; "Show more" pages</text>
+  </g>
+
+  <!-- DB 2: Scoped Answer Cache -->
+  <g transform="translate(570, 374)">
+    <rect class="card-db" width="460" height="96" rx="12" />
+    <rect class="pill-db" x="18" y="14" width="114" height="22" rx="6" />
+    <text class="tag-db" x="28" y="29">answer_cache</text>
+    <text class="ct" x="18" y="58">5-Minute Context Cache</text>
+    <text class="cb" x="18" y="80">Matches user + store + question + history + current saved catalog</text>
+  </g>
+
+  <!-- DB 3: Store Catalog & Pages -->
+  <g transform="translate(1080, 374)">
+    <rect class="card-db" width="460" height="96" rx="12" />
+    <rect class="pill-db" x="18" y="14" width="176" height="22" rx="6" />
+    <text class="tag-db" x="28" y="29">abuauf · homzmart · …</text>
+    <text class="ct" x="18" y="58">Store Catalog, Pages &amp; Branding</text>
+    <text class="cb" x="18" y="80">Products, offers, info pages, raw gzip backups &amp; resume checkpoints</text>
+  </g>
+
+  <!-- ==================== BAND 3 CARDS (LIVE CHAT & 3 AGENTS) ==================== -->
+  <!-- C1: Customer Message -->
+  <g transform="translate(60, 642)">
+    <rect class="card" width="210" height="134" rx="12" />
+    <rect class="pill-step" x="16" y="16" width="66" height="22" rx="6" />
+    <text class="tag" x="26" y="31">INPUT</text>
+    <text class="ct" x="16" y="66">Shopper Message</text>
+    <text class="cb" x="16" y="91">Egyptian Arabic / English</text>
+    <text class="cb" x="16" y="111">Typos, slang &amp; budgets</text>
+  </g>
+  <path class="arrow" d="M270 709 H302" />
+
+  <!-- C2: Cache Check -->
+  <g transform="translate(304, 642)">
+    <rect class="card-gate" width="186" height="134" rx="12" />
+    <rect class="pill-gate" x="16" y="16" width="96" height="22" rx="6" />
+    <text class="tag-db" x="26" y="31">0 AI ON HIT</text>
+    <text class="ct" x="16" y="66">Cache Gate</text>
+    <text class="cb" x="16" y="91">Hit → instant reply</text>
+    <text class="cb" x="16" y="111">Miss → Agent 1</text>
+  </g>
+  <path class="arrow-ai" d="M490 709 H522" />
+
+  <!-- Cache Hit Fast-Path underneath -->
+  <path class="arrow" d="M397 776 V846 H1428 V794" />
+  <text class="lbl-band3" x="820" y="840">Cache hit → instant verified response (0 AI calls)</text>
+
+  <!-- C3: Agent 1 (Request Planner) -->
+  <g transform="translate(524, 628)">
+    <rect class="card-ai" width="248" height="162" rx="12" />
+    <rect class="pill-ai" x="16" y="16" width="144" height="22" rx="6" />
+    <text class="tag-ai" x="26" y="31">AGENT 1 · PLANNER</text>
+    <text class="ct" x="16" y="66">Request Interpreter</text>
+    <text class="cb" x="16" y="92">• Resolves chat history</text>
+    <text class="cb" x="16" y="113">• Product vs. store question</text>
+    <text class="cb" x="16" y="134">• Synonym &amp; budget filters</text>
+  </g>
+  <path class="arrow-ai" d="M772 709 H804" />
+
+  <!-- C4: Local Grounded Search -->
+  <g transform="translate(806, 642)">
+    <rect class="card" width="194" height="134" rx="12" />
+    <rect class="pill-step" x="16" y="16" width="88" height="22" rx="6" />
+    <text class="tag" x="26" y="31">0 AI CALLS</text>
+    <text class="ct" x="16" y="66">Local Search</text>
+    <text class="cb" x="16" y="91">Hard price &amp; stock filter</text>
+    <text class="cb" x="16" y="111">Ranks real store pages</text>
+  </g>
+
+  <!-- Fork from C4 into Agent 2 (top) & Agent 3 (bottom) -->
+  <path class="arrow-ai" d="M1000 692 H1020 V643 H1038" />
+  <path class="arrow-ai" d="M1000 726 H1020 V768 H1038" />
+
+  <!-- C5A: Agent 2 (Sales Writer) -->
+  <g transform="translate(1040, 588)">
+    <rect class="card-ai" width="238" height="110" rx="12" />
+    <rect class="pill-ai" x="16" y="13" width="136" height="21" rx="6" />
+    <text class="tag-ai" x="25" y="28">AGENT 2 · SALES</text>
+    <text class="ct" x="16" y="57">Product Responder</text>
+    <text class="cb" x="16" y="80">Human reply + &lt;= 3 real cards</text>
+  </g>
+
+  <!-- C5B: Agent 3 (Store Info Responder) -->
+  <g transform="translate(1040, 714)">
+    <rect class="card-ai" width="238" height="110" rx="12" />
+    <rect class="pill-ai" x="16" y="13" width="152" height="21" rx="6" />
+    <text class="tag-ai" x="25" y="28">AGENT 3 · BUSINESS</text>
+    <text class="ct" x="16" y="57">Store Info Responder</text>
+    <text class="cb" x="16" y="80">Overview, branches &amp; policies</text>
+  </g>
+
+  <!-- Merge from Agent 2 & Agent 3 into Cruella Chat UI -->
+  <path class="arrow-ai" d="M1278 643 H1297 V692 H1314" />
+  <path class="arrow-ai" d="M1278 768 H1297 V726 H1314" />
+
+  <!-- C6: Cruella Chat UI -->
+  <g transform="translate(1316, 628)">
+    <rect class="card-ui" width="224" height="162" rx="12" />
+    <rect class="pill-ui" x="16" y="16" width="132" height="22" rx="6" />
+    <text class="tag-ui" x="26" y="31">VERIFIED CHAT</text>
+    <text class="ct-ui" x="16" y="66">Cruella Chat UI</text>
+    <text class="cb-ui" x="16" y="92">• Mimics store tab icon</text>
+    <text class="cb-ui" x="16" y="113">• Direct seller links</text>
+    <text class="cb-ui" x="16" y="134">• "Show more" (0 AI)</text>
+  </g>
+</svg>
