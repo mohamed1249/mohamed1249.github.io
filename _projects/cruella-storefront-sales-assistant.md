@@ -22,10 +22,9 @@ Most e-commerce chatbots open with *"How may I assist you today?"* and break the
 
 I built **Cruella** to test a harder engineering question: what does it take to accept **only a public store's homepage URL** — without product spreadsheets, a hand-written knowledge base, or a custom scraper per site — and turn it into a grounded bilingual sales assistant for that specific store?
 
-<figure>
-  <img src="/assets/images/cruella/cruella-workflow.svg" alt="Cruella three-band system workflow showing zero-LLM store onboarding, isolated per-store MongoDB storage with 5-minute context cache, and the three-agent live sales conversation loop" loading="lazy">
-  <figcaption>Cruella's three-stage architecture: deterministic Python onboarding (zero LLM calls), isolated per-store MongoDB storage, and a three-role Gemini Flash Lite conversation loop.</figcaption>
-</figure>
+![Cruella three-band system workflow showing zero-LLM store onboarding, isolated per-store MongoDB storage with 5-minute context cache, and the three-role live sales conversation loop](/assets/images/cruella/cruella-workflow.svg)
+
+*Cruella's three-stage architecture: deterministic Python onboarding (zero LLM calls), isolated per-store MongoDB storage, and a three-role Gemini Flash Lite conversation loop.*
 
 ## Four Engineering Problems Across Ten Egyptian Storefronts
 
@@ -49,15 +48,13 @@ Once a store's catalog is ready (or reaches the 500-product preview threshold), 
 
 ## Walkthrough Screenshots
 
-<figure>
-  <img src="/assets/images/cruella/cruella-abuauf-chat.png" alt="Cruella chat on Abu Auf answering an Egyptian Arabic 50 EGP follow-up query with three verified protein snack cards and a zero-LLM Show More button" loading="lazy">
-  <figcaption>Abu Auf (452 verified products): multi-turn Egyptian Arabic budget follow-up ("انا عايز حاجة حوالي 50 جنيه") retaining earlier protein-snack context and surfacing verified 45–50 EGP options with direct product links.</figcaption>
-</figure>
+![Cruella chat on Abu Auf answering an Egyptian Arabic 50 EGP follow-up query with three verified protein snack cards and a zero-LLM Show More button](/assets/images/cruella/cruella-abuauf-chat.png)
 
-<figure>
-  <img src="/assets/images/cruella/cruella-mazaya-preview.png" alt="Cruella preview mode on Mazaya matching an Arabic query for Assaf Wild Colt to the English catalog item Wild Colt Elixir Eau de Parfum Unisex 200ml" loading="lazy">
-  <figcaption>Mazaya in 500+ Preview Mode (3,190 products loaded across 4,692 pages): matching an Arabic query ("عندكم عساف وايلد كولت") to the English-titled catalog entry ("Wild Colt Elixir Eau de Parfum Unisex 200ml") with live price and source URL.</figcaption>
-</figure>
+*Abu Auf (452 verified products): multi-turn Egyptian Arabic budget follow-up ("انا عايز حاجة حوالي 50 جنيه") retaining earlier protein-snack context and surfacing verified 45–50 EGP options with direct product links.*
+
+![Cruella preview mode on Mazaya matching an Arabic query for Assaf Wild Colt to the English catalog item Wild Colt Elixir Eau de Parfum Unisex 200ml](/assets/images/cruella/cruella-mazaya-preview.png)
+
+*Mazaya in 500+ Preview Mode (3,190 products loaded across 4,692 pages): matching an Arabic query ("عندكم عساف وايلد كولت") to the English-titled catalog entry ("Wild Colt Elixir Eau de Parfum Unisex 200ml") with live price and source URL.*
 
 ## Evidence and Current Limits
 
